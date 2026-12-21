@@ -21,6 +21,7 @@ function policy({ port, clientOrigin }: HttpConfig): RequestHandler {
   const headers = ['content-type', 'x-incident-version'];
   return (req, res, next) => {
     res.set('Cache-Control', 'no-store');
+    res.set('X-Content-Type-Options', 'nosniff');
     const origin = req.get('Origin');
     if (
       req.headersDistinct.host?.length !== 1 ||

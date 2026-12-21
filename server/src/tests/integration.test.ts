@@ -640,3 +640,16 @@ it('B25 permits the exact proxy origin and restricts methods and headers on pref
   await preflight(config.clientOrigin, 'PUT', revision).expect(403);
   await preflight(config.clientOrigin, 'DELETE', 'Authorization').expect(403);
 });
+
+it('L2/L6 sets nosniff, ignores whitespace-only search and rejects unpaired surrogate JSON', async () => {
+  const row = await create();
+  await get('/api/health').expect('x-content-type-options', 'nosniff').expect(200);
+  const blank = await get(`${path}?q=%20%20`).expect(200);
+  expect(blank.body.data.some((item: { id: string }) => item.id === row.id)).toBe(true);
+  await request(server)
+    .post(path)
+    .set('Host', host)
+    .set('Content-Type', 'application/json')
+    .send(JSON.stringify({ ...input(), title: 'Bad \ud800 title' }))
+    .expect(400);
+});
