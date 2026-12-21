@@ -1,0 +1,14 @@
+{
+  "recommendations": [
+    "openai.chatgpt",
+    "frigga.code0",
+    "dbaeumer.vscode-eslint",
+    "esbenp.prettier-vscode",
+    "bradlc.vscode-tailwindcss",
+    "mongodb.mongodb-vscode",
+    "ms-playwright.playwright",
+    "usernamehw.errorlens",
+    "humao.rest-client",
+    "GitHub.vscode-pull-request-github"
+  ]
+}
