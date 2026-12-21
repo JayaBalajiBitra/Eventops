@@ -1,3 +1,5 @@
+> Revised authorization: user approved build on 21 December 2026 despite the Code0 blocker. Development may proceed; genuine Code0 use remains mandatory for final assessment compliance. Deadline confirmed 23:00 IST today. This supersedes the earlier auth dependency in this planning baseline. Execution targets: backend 40m, frontend40m, testing25m, review10m, release preparation15m; retain verification even if targets slip.
+
 # Stage gates and delivery plan
 
 Planning baseline. The [process report](process-report.md) records actual progress, evidence and blockers. All implementation stages are **NOT STARTED** and all application checks are **NOT EXECUTED**. The gates below describe future acceptance.

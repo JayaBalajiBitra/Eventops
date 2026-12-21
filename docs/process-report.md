@@ -68,3 +68,9 @@ Final design verdict: APPROVE WITH DOCUMENTED LIMITATIONS. Readiness: BLOCKED pe
 ## Code0 authentication recovery — 21 December 2026
 
 Bounded diagnosis recorded in [code0-auth-recovery.md](code0-auth-recovery.md). Code0 2.3.6+54 activates on compatible VS Code 1.151.1. Official Sign In command now reaches browser-wait UI; a loopback listener is present. Earlier output repeatedly reports signedOut and unavailable repository list. Diagnostic HTTPS requests returned accounts HTTP 403 (Cloudflare) and identity/API root HTTP 404; DNS/TLS reachability alone does not establish auth health. No credential storage accessed, callbacks replayed, security settings changed or unrelated service restarted. No reinstall justified. User browser-stage report pending. Authentication, repository-grounded query and indexing remain UNVERIFIED. Verdict: BLOCKED — ROOT CAUSE UNCONFIRMED. See the recovery report for official support draft and next steps. Application implementation remains NOT STARTED.
+
+## Conditional development authorization — 21 December 2026
+
+User explicitly approved Stages 3–7 despite unresolved Code0 authentication. This overrides only the earlier Code0-before-development gate. APPLICATION DEVELOPMENT: APPROVED WITH DOCUMENTED CODE0 LIMITATION. CODE0 AUTHENTICATION: BLOCKED. FINAL ASSESSMENT COMPLIANCE: PENDING GENUINE CODE0 USAGE. Target confirmed: 21 December 2026, 23:00 IST. No final assessment release tag while mandatory evidence is missing.
+
+Existing clean Git checkpoint bbdfe540fdbe425dddef37d53960a2ec46cff9b8 matched origin/main; development MongoDB ping succeeded. Backend/schema high complexity delegated to gpt-6.3-astra/high; frontend medium to gpt-6.2-sol/medium; browser verification to gpt-6.2-sol/medium. Root session model remains unchanged. Implementation IN PROGRESS; no application test pass claimed yet.

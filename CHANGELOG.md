@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased
+## [0.1.0] - 2026-12-21
+
+Engineering foundation approved with documented Code0 limitation.
 
 ### Added
 
@@ -13,4 +15,4 @@
 
 ### Known limitations
 
-- No release tag: foundation approval and mandatory readiness gates outstanding.
+- Code0 authentication remains blocked; genuine development usage pending. User explicitly permits application development; final assessment compliance remains incomplete.

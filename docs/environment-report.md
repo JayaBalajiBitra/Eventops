@@ -54,3 +54,7 @@ Test listener on port 27018 is PLANNED and not started. Environment database pin
 ## Code0 authentication recovery — 21 December 2026
 
 Bounded diagnosis recorded in [code0-auth-recovery.md](code0-auth-recovery.md). Code0 2.3.6+54 activates on compatible VS Code 1.151.1. Official Sign In command now reaches browser-wait UI; a loopback listener is present. Earlier output repeatedly reports signedOut and unavailable repository list. Diagnostic HTTPS requests returned accounts HTTP 403 (Cloudflare) and identity/API root HTTP 404; DNS/TLS reachability alone does not establish auth health. No credential storage accessed, callbacks replayed, security settings changed or unrelated service restarted. No reinstall justified. User browser-stage report pending. Authentication, repository-grounded query and indexing remain UNVERIFIED. Verdict: BLOCKED — ROOT CAUSE UNCONFIRMED. See the recovery report for official support draft and next steps. Application implementation remains NOT STARTED.
+
+## Revised development gate
+
+User explicitly approved development despite Code0 authentication on 21 December 2026. Application development: APPROVED WITH DOCUMENTED CODE0 LIMITATION. Code0: BLOCKED. Final assessment compliance: PENDING GENUINE CODE0 USAGE. Existing dev MongoDB ping passed again; separate loopback test listener provisioned on27018. Deadline confirmed 21 December,23:00 IST. Earlier blocked-development statements describe the prior gate and are superseded.

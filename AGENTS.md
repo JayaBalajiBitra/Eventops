@@ -2,7 +2,7 @@
 
 - MERN only: React/TypeScript strict, Express/Node, MongoDB/Mongoose, runtime Zod validation.
 - P0 scope is frozen in docs/requirements.md; P1 needs explicit approval.
-- Planning/configuration only until user says `APPROVED — START EVENTOPS BUILD`.
+- Build approved on 21 December 2026 with documented Code0 limitation. Code0 remains blocked; final assessment compliance requires genuine usage.
 - Follow docs/api.md; persist real data. No hardcoded success or fabricated evidence.
 - Keep architecture modular and simple; add services/dependencies only with a concrete need.
 - Bind unauthenticated API to loopback. Never publish its write endpoints.
