@@ -83,3 +83,13 @@ For each checkpoint below all actual fields remain PENDING. Suggested prompts ab
 - Product observations (friction, usability, improvement opportunity): PENDING
 
 Minimum three genuine activities; target five. Capture actual prompts and responses with relevant source or test evidence, sanitize credentials and personal data, and store under docs/evidence/code0/. Do not start the separate QA/product assessments now.
+
+## Prepared source-based investigations — build in progress
+
+These are prepared prompts and verification instructions, not completed interactions. All actual response/action/evidence fields remain PENDING. Associate each with the next verified backend milestone commit, not an invented revision.
+
+- C01: Read server/src/main.ts, app.ts, config.ts, database.ts and models.ts. Explain startup versus app factory, request policy, route/domain/storage responsibilities and actual MongoDB boundaries. Independently trace imports and health query.
+- C02: Trace POST /api/incidents in server/src/app.ts through validation.ts, incidents.ts and models.ts. Explain required/unknown fields, department reference verification, creation/history timestamps and controlled errors. Compare with actual API integration tests and stored document.
+- C04 candidate actual defect D01: A 61-emoji title bypassed a nominal 120-unit bound before the explicit JavaScript string.length check. Inspect server/src/validation.ts and src/tests/unit.test.ts; explain the test and contract semantics, and check description/optional-label boundaries. Verify with actual current tests; do not claim Code0 discovered the defect.
+
+C03/C05 source mapping will be added once frontend integration and full tests are verified. Commit references are populated in the next logical milestone update. No fabricated historical Code0 usage.

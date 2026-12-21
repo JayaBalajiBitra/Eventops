@@ -74,3 +74,11 @@ Bounded diagnosis recorded in [code0-auth-recovery.md](code0-auth-recovery.md). 
 User explicitly approved Stages 3–7 despite unresolved Code0 authentication. This overrides only the earlier Code0-before-development gate. APPLICATION DEVELOPMENT: APPROVED WITH DOCUMENTED CODE0 LIMITATION. CODE0 AUTHENTICATION: BLOCKED. FINAL ASSESSMENT COMPLIANCE: PENDING GENUINE CODE0 USAGE. Target confirmed: 21 December 2026, 23:00 IST. No final assessment release tag while mandatory evidence is missing.
 
 Existing clean Git checkpoint bbdfe540fdbe425dddef37d53960a2ec46cff9b8 matched origin/main; development MongoDB ping succeeded. Backend/schema high complexity delegated to gpt-6.3-astra/high; frontend medium to gpt-6.2-sol/medium; browser verification to gpt-6.2-sol/medium. Root session model remains unchanged. Implementation IN PROGRESS; no application test pass claimed yet.
+
+## Stage 3 exit — backend verified
+
+Implemented server app/listener split, strict configuration guards, MongoDB models/indexes, additive seeding, health, directory, incident CRUD, combined search/filter/pagination, dashboard aggregation, versioned atomic lifecycle/history and safe errors. Root workspaces and reproducible lockfile installed; TypeScript 6.0.3 selected to satisfy lint peer compatibility. Stage 3: PASS with Code0 limitation. Source: server/src/*.ts and server/src/tests/*.test.ts.
+
+Actual checks: backend unit 26/26; real MongoDB integration 31/31 on independent eventops_test listener; server TypeScript, ESLint, Prettier and production compilation passed. Initial dependency audit: 0 vulnerabilities. Seed inserted six departments, rerun inserted zero. Health and directory API reads passed. One synthetic development incident was created and read, then confirmed unchanged after this API process was gracefully stopped and restarted. No development data reset or MongoDB restart. Unit-discovered D01 text-boundary defect corrected with regression coverage.
+
+Code0 C01/C02 and D01/C04 prompts prepared, actual activities PENDING. Browser integration and independent source review still in progress; final compliance remains incomplete. No final release tag.

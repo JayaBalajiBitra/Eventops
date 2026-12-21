@@ -1,0 +1,39 @@
+{
+  "name": "eventops",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "engines": {
+    "node": ">=26 <27"
+  },
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "seed": "npm run seed --workspace @eventops/server",
+    "lint": "eslint client server e2e scripts playwright.config.ts eslint.config.mjs",
+    "format": "prettier --write client server e2e scripts *.json *.mjs *.ts .github",
+    "format:check": "prettier --check client server e2e scripts *.json *.mjs *.ts .github",
+    "typecheck": "npm run typecheck --workspaces && tsc -p tsconfig.e2e.json",
+    "test:unit": "npm run test:unit --workspaces",
+    "test:integration": "node scripts/test-integration.mjs",
+    "test:e2e": "node scripts/test-e2e.mjs",
+    "build": "npm run build --workspaces",
+    "db:test": "node scripts/test-db.mjs"
+  },
+  "devDependencies": {
+    "@eslint/js": "10.0.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "eslint-plugin-react-hooks": "7.1.1",
+    "globals": "17.15.0",
+    "prettier": "3.10.3",
+    "tsx": "4.23.16",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.76.0",
+    "vitest": "5.1.2"
+  }
+}
