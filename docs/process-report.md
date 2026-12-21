@@ -22,14 +22,14 @@ Separate gpt-6.3-astra/xhigh reviewer completed the planning review. Findings, c
 
 | Stage | Objective | Status | Deliverables/files | Verification and actual result | Blockers/corrections | Exit gate |
 |---|---|---|---|---|---|---|
-| 0 | Verified environment | BLOCKED | environment-report, tooling-results, skills, AGENTS, VS Code config | JSON and skill structure passed; actual Node automated smoke, MongoDB ping and Playwright/Chrome smoke passed (tooling report) | Code0 sign-in/indexing pending; CUA browser host unavailable; independent Playwright/Chrome smoke passed | BLOCKED |
-| 1 | Requirements/scope | PASS WITH LIMITATIONS | requirements, risk-register, code0-usage | 27 requirement rows/20 business rules checked; local links/JSON checked | Exact deadline/timezone not supplied | PENDING |
-| 2 | Architecture/design | PASS WITH LIMITATIONS | architecture, database-design, api, ui-design, testing-strategy, implementation-plan | Separate review completed; see planning-review.md | User build approval required after review | PENDING |
-| 3 | Backend implementation | NOT STARTED | Future server and tests | NOT EXECUTED | Requires mandatory readiness and exact build approval | NOT STARTED |
-| 4 | Frontend/integration | NOT STARTED | Future client | NOT EXECUTED | Requires backend contract and C03 | NOT STARTED |
-| 5 | Testing/debugging | NOT STARTED | Future API/component/browser tests, defect log | NOT EXECUTED | Real MongoDB and browser workflows required | NOT STARTED |
-| 6 | Independent release review | NOT STARTED | Future source/evidence review | NOT EXECUTED | C05 and resolved high/critical findings required | NOT STARTED |
-| 7 | Documentation/release | NOT STARTED | Future final README, demonstration, release | NOT EXECUTED | Real Code0 evidence and publication approval required | NOT STARTED |
+| 0 | Verified environment | BLOCKED (Code0 only) | environment-report, tooling-results, skills, AGENTS, VS Code config | JSON and skill structure passed; Node v26.15.1, MongoDB 8.0.40 ping, Playwright/Chrome verified | Code0 sign-in/indexing pending (support email sent); all technical tools ready | BLOCKED (Code0) |
+| 1 | Requirements/scope | PASS | requirements, risk-register, code0-usage | 27 requirement rows/20 business rules traced to implementation and tests | Target confirmed: 21 Dec 2026, 23:00 IST | PASS |
+| 2 | Architecture/design | PASS | architecture, database-design, api, ui-design, testing-strategy, implementation-plan | Independent planning review approved with Code0 limitation | Build explicitly approved 21 Dec 2026 | PASS |
+| 3 | Backend implementation | PASS | `server/src/*`, `server/src/tests/*`, `scripts/*` (commit `2c03fd7`, `v0.3.0`) | 26 unit + 32 real-MongoDB integration tests; live health/directory/restart persistence passed | D01 fixed by Codex; L2 (`nosniff`) and L6 edge tests added by Antigravity | PASS |
+| 4 | Frontend/integration | PASS | `client/src/*`, `client/vite.config.ts`, `client/index.html`, `.github/workflows/quality.yml` | 13 RTL unit tests + 11 Playwright E2E tests (B25, E1–E7, V1–V3 at 375/768/1440); build passed | Authored by Codex; independently verified & review fixes M1–M3/D02–D05 applied by Antigravity | PASS |
+| 5 | Testing/debugging | PASS | `server/src/tests/*`, `client/src/App.test.tsx`, `e2e/*`, `docs/evidence/testing/*.png` | 82/82 automated tests pass; `format:check`, `lint`, `typecheck`, `build`, `npm audit` (0 vulns), secret scan clean | D01–D05 reproduced, fixed, regression-tested | PASS |
+| 6 | Independent release review | PASS WITH MINOR NOTES | `docs/release-review.md` | Separate read-only `research` subagent review: 0 Critical, 0 High, 3 Medium fixed, 12 Low reviewed | No model switch claimed; inherited session model (Gemini Helium High) | PASS |
+| 7 | Documentation/release | PASS (RC) / BLOCKED (Final) | `README.md`, `CHANGELOG.md`, `docs/agent-handover.md`, `docs/version-history.md`, `docs/limitations.md`, `docs/code0-usage.md` | Release candidate `v0.9.0` prepared; docs reconciled to real results | **Final `v1.0.0` BLOCKED** pending 3–5 genuine Code0 activities and user submission approval | RC READY / FINAL BLOCKED |
 
 ## Development readiness
 
@@ -81,4 +81,26 @@ Implemented server app/listener split, strict configuration guards, MongoDB mode
 
 Actual checks: backend unit 26/26; real MongoDB integration 31/31 on independent eventops_test listener; server TypeScript, ESLint, Prettier and production compilation passed. Initial dependency audit: 0 vulnerabilities. Seed inserted six departments, rerun inserted zero. Health and directory API reads passed. One synthetic development incident was created and read, then confirmed unchanged after this API process was gracefully stopped and restarted. No development data reset or MongoDB restart. Unit-discovered D01 text-boundary defect corrected with regression coverage.
 
-Code0 C01/C02 and D01/C04 prompts prepared, actual activities PENDING. Browser integration and independent source review still in progress; final compliance remains incomplete. No final release tag.
+## Codex → Antigravity handover and Stages 4–7 completion — 21 December 2026
+
+Codex exhausted usage credits after pushing `v0.3.0` (`2c03fd7`) and leaving Stage 4/5 work uncommitted in the workspace. Antigravity took over cleanly without restarting planning or discarding uncommitted work. Full handover record: [agent-handover.md](agent-handover.md).
+
+Independent Stage 6 review ([release-review.md](release-review.md)) returned **PASS WITH MINOR NOTES** (0 Critical, 0 High, 3 Medium, 12 Low). Antigravity fixed M1 (`404` edit recovery → D02), M2 (transient notice clearing → D03, plus `useEffect` loop fix → D05), M3 (`VITE_API_TARGET` port upper-bound check → D04), L1 (reconciliation focus/wrap), L2 (`X-Content-Type-Options: nosniff`), L3 (history `"Unassigned"` label), L4 (`type="button"`), and L8 (`rel="noopener noreferrer"`), and added regression coverage.
+
+### Final verified check summary (21 December 2026)
+
+- `npm run format:check` — PASS
+- `npm run lint` — PASS (0 errors, 0 warnings)
+- `npm run typecheck` — PASS (`client`, `server`, `e2e`)
+- `npm run test:unit` — PASS (26 server + 13 client = **39/39**)
+- `npm run test:integration` — PASS (**32/32** on isolated real MongoDB `127.0.0.1:27018/eventops_test`)
+- `npm run test:e2e` — PASS (**11/11** on real React + Express + MongoDB + Chrome: `B25`, `E1–E7`, `V1–V3` at `375px`, `768px`, `1440px`)
+- `npm run build` — PASS (`client/dist`, `server/dist`)
+- `npm audit --audit-level=low` — **0 vulnerabilities**
+- Secret and workstation-path scan (tracked, untracked, git history) — **0 matches**
+- Live dev API (`127.0.0.1:3000`): `/api/health` 200 ready, `/api/departments` 200 (6 departments), `/api/dashboard` 200 (1 synthetic dev incident intact, never reset)
+- `VITE_API_TARGET=http://127.0.0.1:99999` — rejected by config guard
+
+Total automated tests passing: **82/82**.
+
+Code0 status: **BLOCKED** (0/5 genuine checkpoints completed; C01–C05 prompts ready in [code0-usage.md](code0-usage.md)). Release candidate tag `v0.9.0` prepared; **`v1.0.0` final assessment tag withheld** until mandatory genuine Code0 usage is complete.

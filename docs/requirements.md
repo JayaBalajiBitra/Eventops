@@ -1,6 +1,6 @@
 # EventOps requirements
 
-**Event Operations and Incident Management Platform** · Software Developer Intern assessment · planning baseline. Implementation is **NOT STARTED**. Application checks are **NOT EXECUTED**.
+**Event Operations and Incident Management Platform** · Software Developer Intern assessment · `v0.9.0` release candidate. All P0 requirements and automated checks are implemented and passing; **AR-04 (genuine Code0 evidence) remains BLOCKED** pending user-run Code0 activities.
 
 ## Problem, users and objective
 
@@ -28,37 +28,37 @@ P0 denotes required product or quality work. Required denotes submission obligat
 
 | ID | Description | Priority | Implementation component | Verification | Acceptance criterion | Current status |
 |---|---|---|---|---|---|---|
-| FR-01 | Report incident | P0 | Form, POST, model | B03–05, E1 | Valid report returns 201 and reloads with server ID and creation event | NOT STARTED |
-| FR-02 | List incidents | P0 | Queue, GET collection | B09–10, E2 | Newest first with bounded pages, stable ties and count | NOT STARTED |
-| FR-03 | Inspect detail | P0 | Detail, GET by ID | B08, E1 | All fields, times and history visible, unknown resource handled | NOT STARTED |
-| FR-04 | Edit incident | P0 | Edit form, PATCH | B12–17, E3 | Only valid changes persist, stale versions cannot overwrite | NOT STARTED |
-| FR-05 | Delete incident | P0 | Confirmation, DELETE | B18–19, E5 | Cancel writes nothing, confirmation removes one record and its history | NOT STARTED |
-| FR-06 | Search and filter together | P0 | Queue controls, query validation | B10–11, E2 | Literal query intersects department, priority and status across pages | NOT STARTED |
-| FR-07 | Assign department | P0 | Departments overview, selector, reference check | B02, B07, E1 | Seeded names and descriptions load, only existing departments accepted | NOT STARTED |
-| FR-08 | Manage priority and status | P0 | Form, lifecycle service | B06, B13–15, E3 | Allowed values persist, resolution times follow BR-09–11 | NOT STARTED |
-| FR-09 | Review history | P0 | Embedded events, timeline | B12–17, F09, E3 | Each actual field change has one dated entry in the retained window | NOT STARTED |
-| FR-10 | Monitor persisted statistics | P0 | Dashboard aggregate and page | B20–21, F01, E5 | Five metrics and latest records match independent database inspection | NOT STARTED |
-| FR-11 | Recover from async states | P0 | All data views, feedback | F02–08 | Loading, empty, failure, success and retry are distinguishable | NOT STARTED |
-| FR-12 | Validate inputs | P0 | Forms, request schemas, models | B04–08, B22, F03 | Server independently rejects invalid writes, UI names offending fields | NOT STARTED |
-| FR-13 | Persist across refresh | P0 | MongoDB, route reads | E4, M1 | Browser refresh and API restart retain changes | NOT STARTED |
-| NFR-01 | Responsive workflow | P0 | Shell, queue, forms | V1–3 | Complete lifecycle at 375, 768 and 1440 px without page overflow | NOT STARTED |
-| NFR-02 | Maintainability | P0 | Client and server boundaries | Q1, review | Strict types, lint, formatting, build and responsibility review succeed | NOT STARTED |
-| NFR-03 | Controlled errors | P0 | Error middleware, fetch wrapper | B01, B23–24, F04 | Predictable status and safe message, no stack or false success | NOT STARTED |
-| NFR-04 | Safe queries | P0 | Validators, persistence service | B11, B22, Q2 | Only allowed fields and scalar filters reach predefined operations | NOT STARTED |
-| NFR-05 | Accessible forms | P0 | Form, confirmation, navigation | F03, F06, V1–3 | Keyboard completion, visible focus, labelled controls and announced errors | NOT STARTED |
-| NFR-06 | Reproducible install | P0 | Root scripts, lockfile, README | Q3 | Clean setup builds, seeds and runs from documented steps | NOT STARTED |
-| NFR-07 | Local security | P0 | Config, listener, browser policy | B25, Q2 | Loopback and origin restrictions verified, no sensitive material exposed | NOT STARTED |
-| AR-01 | MERN implementation | Required | React → Express on Node → MongoDB | E1–5, M1 | Working end-to-end data flow through all four technologies | NOT STARTED |
-| AR-02 | Public GitHub source | Required | Release repository | Q4 | Anonymous viewer can read and clone the approved release revision | NOT STARTED |
-| AR-03 | Testing documentation | Required | README, process report, evidence | Q3–4 | Commands, actual outcomes, defects, regressions and gaps recorded | NOT STARTED |
-| AR-04 | Genuine Code0 work | Required | User, extension, evidence log, README | C01–05, Q4 | 3–5 authentic activities with prompt, response, verification, action and outcome | NOT STARTED |
-| AR-05 | Screenshots or demo | Required | README, evidence | Q4 | Actual app shows major workflows with synthetic data and valid links | NOT STARTED |
-| AR-06 | Known limitations | Required | README, limitations | Q4 | Security boundaries, retained history, scale and unresolved gaps disclosed | NOT STARTED |
-| AR-07 | Complete handoff | Required | README, walkthrough | Q3–4 | Name, problem, features, stack, architecture, install, env, run, tests, demo, limits and Code0 experience explained | NOT STARTED |
+| FR-01 | Report incident | P0 | Form, POST, model | B03–05, E1 | Valid report returns 201 and reloads with server ID and creation event | PASS |
+| FR-02 | List incidents | P0 | Queue, GET collection | B09–10, E2 | Newest first with bounded pages, stable ties and count | PASS |
+| FR-03 | Inspect detail | P0 | Detail, GET by ID | B08, E1 | All fields, times and history visible, unknown resource handled | PASS |
+| FR-04 | Edit incident | P0 | Edit form, PATCH | B12–17, E3 | Only valid changes persist, stale versions cannot overwrite | PASS |
+| FR-05 | Delete incident | P0 | Confirmation, DELETE | B18–19, E5 | Cancel writes nothing, confirmation removes one record and its history | PASS |
+| FR-06 | Search and filter together | P0 | Queue controls, query validation | B10–11, E2 | Literal query intersects department, priority and status across pages | PASS |
+| FR-07 | Assign department | P0 | Departments overview, selector, reference check | B02, B07, E1 | Seeded names and descriptions load, only existing departments accepted | PASS |
+| FR-08 | Manage priority and status | P0 | Form, lifecycle service | B06, B13–15, E3 | Allowed values persist, resolution times follow BR-09–11 | PASS |
+| FR-09 | Review history | P0 | Embedded events, timeline | B12–17, F09, E3 | Each actual field change has one dated entry in the retained window | PASS |
+| FR-10 | Monitor persisted statistics | P0 | Dashboard aggregate and page | B20–21, F01, E5 | Five metrics and latest records match independent database inspection | PASS |
+| FR-11 | Recover from async states | P0 | All data views, feedback | F02–08 | Loading, empty, failure, success and retry are distinguishable | PASS |
+| FR-12 | Validate inputs | P0 | Forms, request schemas, models | B04–08, B22, F03 | Server independently rejects invalid writes, UI names offending fields | PASS |
+| FR-13 | Persist across refresh | P0 | MongoDB, route reads | E4, M1 | Browser refresh and API restart retain changes | PASS |
+| NFR-01 | Responsive workflow | P0 | Shell, queue, forms | V1–3 | Complete lifecycle at 375, 768 and 1440 px without page overflow | PASS |
+| NFR-02 | Maintainability | P0 | Client and server boundaries | Q1, review | Strict types, lint, formatting, build and responsibility review succeed | PASS |
+| NFR-03 | Controlled errors | P0 | Error middleware, fetch wrapper | B01, B23–24, F04 | Predictable status and safe message, no stack or false success | PASS |
+| NFR-04 | Safe queries | P0 | Validators, persistence service | B11, B22, Q2 | Only allowed fields and scalar filters reach predefined operations | PASS |
+| NFR-05 | Accessible forms | P0 | Form, confirmation, navigation | F03, F06, V1–3 | Keyboard completion, visible focus, labelled controls and announced errors | PASS |
+| NFR-06 | Reproducible install | P0 | Root scripts, lockfile, README | Q3 | Clean setup builds, seeds and runs from documented steps | PASS (CI pending push) |
+| NFR-07 | Local security | P0 | Config, listener, browser policy | B25, Q2 | Loopback and origin restrictions verified, no sensitive material exposed | PASS |
+| AR-01 | MERN implementation | Required | React → Express on Node → MongoDB | E1–5, M1 | Working end-to-end data flow through all four technologies | PASS |
+| AR-02 | Public GitHub source | Required | Release repository | Q4 | Anonymous viewer can read and clone the approved release revision | PASS (already public) |
+| AR-03 | Testing documentation | Required | README, process report, evidence | Q3–4 | Commands, actual outcomes, defects, regressions and gaps recorded | PASS |
+| AR-04 | Genuine Code0 work | Required | User, extension, evidence log, README | C01–05, Q4 | 3–5 authentic activities with prompt, response, verification, action and outcome | BLOCKED (0/5; auth unresolved) |
+| AR-05 | Screenshots or demo | Required | README, evidence | Q4 | Actual app shows major workflows with synthetic data and valid links | PASS |
+| AR-06 | Known limitations | Required | README, limitations | Q4 | Security boundaries, retained history, scale and unresolved gaps disclosed | PASS |
+| AR-07 | Complete handoff | Required | README, walkthrough | Q3–4 | Name, problem, features, stack, architecture, install, env, run, tests, demo, limits and Code0 experience explained | READY (pending AR-04) |
 
 ## Business rules and edge acceptance
 
-Every failed validation below must leave the document, history and timestamps unchanged. All rules are planned, **NOT STARTED**. All checks are **NOT EXECUTED**.
+Every failed validation below must leave the document, history and timestamps unchanged. All rules are implemented and verified by automated unit/integration/E2E tests (see [process report](process-report.md)).
 
 | ID | Acceptance and edge case | Verification |
 |---|---|---|

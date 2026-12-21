@@ -1,7 +1,11 @@
 # Defect log
 
-| ID | Reproduction / evidence | Root cause | Correction | Verification | Status |
-|---|---|---|---|---|---|
-| D01 | Backend boundary test sent 61 emoji in a 120 UTF-16-unit title; initial unit result 25/26 | Library length semantics differed from agreed wire contract | Explicit trimmed string.length bound in server/src/validation.ts | Backend agent rerun: 26/26 unit scenarios pass | FIXED; full suite pending |
+| ID | Severity | Reproduction / evidence | Root cause | Correction | Verification | Status |
+|---|---|---|---|---|---|---|
+| D01 | Medium | Backend boundary test sent 61 emoji in a 120 UTF-16-unit title; initial unit result 25/26 | Library length semantics differed from agreed wire contract | Explicit trimmed `string.length` bound in `server/src/validation.ts` | Backend unit rerun: 26/26 pass; full suite passing | FIXED |
+| D02 | Medium | Review M1: On `/incidents/:id/edit`, submit-time `PATCH` returning `404` rendered `"Review current detail"` and Cancel to deleted `/incidents/:id` | Edit form grouped `404` with `409`/5xx reconciliation flow | Dedicated `missingRecord` branch in `client/src/IncidentForm.tsx` linking both recovery and Cancel to `queue` | Regression test in `client/src/App.test.tsx`; 13/13 client unit tests pass | FIXED |
+| D03 | Medium | Review M2: Success notice stored in `location.state.notice` persisted in browser history and replayed on refresh or Back/Forward | Notice was read directly from `location.state` without stripping it | Consumed once per `location.key` in `client/src/App.tsx`, stripped via `navigate(..., { replace: true })`, cleared on route change | Regression test in `client/src/App.test.tsx`; E1/E3/E4/E5 E2E pass | FIXED |
+| D04 | Medium | Review M3: `VITE_API_TARGET=http://127.0.0.1:99999` bypassed `client/vite.config.ts` regex | Regex checked digit count `[1-9]\d{0,4}` without `<= 65535` range check | Captured port group and enforced `1 <= targetPort <= 65535` | Direct guard check threw `EventOps requires loopback proxy configuration.` | FIXED |
+| D05 | Medium | First fix attempt for D03 put `[location, navigate, notice]` in `useEffect` deps, causing unit test hang right after `navigate(..., { replace: true })` | Effect dependency on `notice` + `location` object re-fired across React Router state replacement | Replaced with `consumed` ref keyed on `location.key`, primitive location deps, and functional `setNotice` updater | `client/src/App.test.tsx`: 13/13 pass in 497ms; full E2E 11/11 pass | FIXED |
 
-Only actual reproduced defects are recorded. Code0 did not investigate this defect; it is a pending opportunity for a genuine C04 investigation when authentication is available.
+Only actual reproduced defects are recorded. Code0 did not investigate these defects because authentication remained blocked; D01 and D05 remain strong candidates for a genuine C04 investigation once Code0 is available.

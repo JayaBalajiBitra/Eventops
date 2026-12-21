@@ -1,9 +1,20 @@
 # Known limitations
 
-Planning only: no application exists; no application tests/builds or Code0 activities have executed.
+Current status: Complete local MERN MVP implemented and verified through Stage 6 independent review (`v0.9.0` release candidate). **Mandatory Code0 authentication and genuine usage evidence remain unresolved**; therefore final assessment compliance (`v1.0.0`) is pending.
 
-Intended MVP: local synthetic demonstration without authentication/authorization, public write API, public deployment, department administration, notifications, CSV export, themes or advanced analytics. Local users can modify demonstration data; do not store actual student information. Recent 100 history entries retained; no immutable audit archive or deletion audit. Offset pagination may shift between concurrent reads. No enterprise production-readiness claim.
+## Functional and security boundaries
 
-Tool installation, activation and authentication must be reported separately. See environment-report.md for actual blockers. Dependency versions and lockfile are finalized only after compatibility validation at approved Stage 3.
+- Local synthetic demonstration only — no authentication, accounts, RBAC, or multi-tenant isolation. Any trusted local process can access the loopback API.
+- Bound strictly to `127.0.0.1` (`5173` UI, `3000` API; tests on `5174`/`3001`/`27018`). Do not publish the unauthenticated write API publicly, deploy to a public host, or store real personal data.
+- No department administration, notifications, WebSockets, CSV export, theme switching, or advanced analytics (excluded P1 scope).
+- Recent `activityHistory` retains the latest 100 entries embedded in each incident document; older entries age out, and permanent deletion removes history with the incident. No immutable audit archive.
+- Offset pagination is bounded to `page <= 10000`, `limit <= 50` and may shift during concurrent inserts/deletes. Search uses escaped literal case-insensitive substring matching (no full-text index).
+- External edits to the `departments` collection are unsupported; an externally orphaned `departmentId` renders as `"Department unavailable"` and must be reassigned on the next edit.
+- No enterprise availability, backup, or production-readiness claims.
 
-The disposable test listener at 27018 remains PLANNED; development MongoDB at 27017 was pinged without application data writes.
+## Tooling and assessment gaps
+
+- **Code0 (`frigga.code0` `2.3.6+54`)**: Sign-in remains blocked (root cause unconfirmed; support email sent to `hello@frigga.cloud`). 0/5 genuine Code0 development checkpoints completed. Neither Codex nor Antigravity substitutes for mandatory Code0 evidence.
+- **Minor review items deferred**: `e2e/filesystem.spec.ts` recursive cleanup assumption (L5), HTTP integration tests for externally orphaned `departmentId` edits and `MongooseServerSelectionError` under `readyState === 1` (L6 partial), and mobile `375px` visual check during an active `409` conflict panel. See [release review](release-review.md).
+- GitHub Actions workflow `.github/workflows/quality.yml` is committed and mirrors local checks; confirm its actual run status on GitHub after pushing.
+- Clean-checkout manual persistence check (`M1`) verified locally via live dev API restart and `E4` browser reload; external fresh-clone CI verification is pending push.
