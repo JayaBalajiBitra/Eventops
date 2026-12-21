@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>EventOps — Testing &amp; Quality Assurance Report</title>
+    <link rel="stylesheet" href="report-styles.css" />
+  </head>
+  <body>
+    <div style="border-bottom: 2.5px solid #10151e; padding-bottom: 8px; margin-bottom: 12px">
+      <h1>Event<span class="accent">Ops</span> — Testing &amp; Quality Assurance Report</h1>
+      <p class="muted">
+        Software Developer Internship Assessment · Release Candidate <code>v0.9.0</code> · Candidate: Jaya Balaji Bitra · December 21, 2026
+      </p>
+    </div>
+
+    <div class="callout">
+      <strong>Scope Notice:</strong> This document reports automated and manual verification of the EventOps application. It is <em>not</em> the separate Code0 Software Test Engineer Internship assessment.
+    </div>
+
+    <h2>1. Testing Objectives &amp; Methodology</h2>
+    <p>
+      Verification follows <code>docs/testing-strategy.md</code> across three layers: (1) fast deterministic unit and React component tests, (2) real Express + Mongoose + MongoDB integration tests, and (3) end-to-end Playwright browser workflows in Google Chrome across three responsive viewports. No production or development data is ever touched by tests.
+    </p>
+
+    <h2>2. Isolated Test Environment</h2>
+    <ul>
+      <li><strong>Runtime:</strong> macOS ARM64, Node.js <code>v26.15.1</code>, npm <code>11.21.3</code>, MongoDB Community Server <code>8.0.40</code>.</li>
+      <li><strong>Database Isolation:</strong> Separate disposable <code>mongod</code> instance on <code>127.0.0.1:27018</code> (<code>eventops_test</code>), strictly isolated from development MongoDB on port <code>27017</code> (<code>eventops_dev</code>). Config guards in <code>server/src/config.ts</code>, <code>database.ts</code>, and <code>playwright.config.ts</code> fail closed on any mismatched URI.</li>
+      <li><strong>Browser Isolation:</strong> Playwright launches dedicated test servers (API on <code>127.0.0.1:3001</code>, Vite UI on <code>127.0.0.1:5174</code>) with unique synthetic <code>[E2E-*]</code> titles cleaned up after each run.</li>
+    </ul>
+
+    <h2>3. Summary of Verified Automated Results (82 / 82 Passing)</h2>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-val">26 / 26</div>
+        <div class="kpi-lbl">Server Unit (Vitest)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">13 / 13</div>
+        <div class="kpi-lbl">Client Component (RTL)</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">32 / 32</div>
+        <div class="kpi-lbl">MongoDB Integration</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">11 / 11</div>
+        <div class="kpi-lbl">Playwright Chrome E2E</div>
+      </div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Gate / Command</th>
+          <th>Scope Covered</th>
+          <th>Result</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>npm run format:check</code></td>
+          <td>Prettier formatting across client, server, e2e, scripts, configs, CI</td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><code>npm run lint</code></td>
+          <td>ESLint + TypeScript ESLint + React Hooks rules</td>
+          <td><span class="badge badge-pass">PASS (0 errors, 0 warnings)</span></td>
+        </tr>
+        <tr>
+          <td><code>npm run typecheck</code></td>
+          <td>Strict TypeScript 6.0 across client, server, and e2e</td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><code>npm run test:unit</code></td>
+          <td>26 backend logic/config tests + 13 React Testing Library UI tests</td>
+          <td><span class="badge badge-pass">PASS (39 / 39)</span></td>
+        </tr>
+        <tr>
+          <td><code>npm run test:integration</code></td>
+          <td>Supertest against real Express + MongoDB (<code>B01–B25</code>, <code>L2/L6</code>)</td>
+          <td><span class="badge badge-pass">PASS (32 / 32)</span></td>
+        </tr>
+        <tr>
+          <td><code>npm run test:e2e</code></td>
+          <td>Playwright Chrome against live API + UI + MongoDB (<code>B25</code>, <code>E1–E7</code>, <code>V1–V3</code>)</td>
+          <td><span class="badge badge-pass">PASS (11 / 11)</span></td>
+        </tr>
+        <tr>
+          <td><code>npm run build</code></td>
+          <td>Production Vite client bundle + TypeScript server compilation</td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><code>npm audit --audit-level=low</code></td>
+          <td>Full workspace dependency vulnerability scan</td>
+          <td><span class="badge badge-pass">0 vulnerabilities</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>4. Layer Breakdown</h2>
+    <h3>Unit &amp; Component Tests (39 / 39)</h3>
+    <ul>
+      <li><strong>Backend (<code>server/src/tests/unit.test.ts</code>, 26 tests):</strong> Unsafe URI/listener rejection, ID/blank normalisation, no-op edit detection, fixed history ordering, <code>resolvedAt</code> clear/preserve rules, UTF-16 length &amp; unpaired surrogate rejection, safe version integers, bounded pagination.</li>
+      <li><strong>Frontend (<code>client/src/App.test.tsx</code>, 13 tests):</strong> Dashboard zero/live counts, loading &amp; empty states, department retry, keyboard validation &amp; focus management, uncertain-write preservation, diff-only PATCH, combined filters &amp; stale abort handling, 409 draft reconciliation, submit-time 404 queue recovery, transient notice clearing, and versioned delete modal.</li>
+    </ul>
+
+    <h3>Real MongoDB Integration Tests (32 / 32)</h3>
+    <p>
+      Executed via Supertest against <code>eventops_test</code> (<code>server/src/tests/integration.test.ts</code>): bounded health ping &amp; 503 disconnect recovery (<code>B01</code>, <code>B23</code>), additive idempotent seeding (<code>B02</code>), creation/trimming/enum/department integrity (<code>B03–B08</code>), deterministic tie sorting &amp; literal regex search (<code>B09–B11</code>), multi-field atomic edits, 100-entry history cap, concurrent 409 edit/delete races (<code>B12–B19</code>), dashboard aggregation (<code>B20–B21</code>), malformed/oversized/operator rejection (<code>B22</code>), generic 500 masking (<code>B24</code>), Host/Origin/Sec-Fetch-Site/preflight guards (<code>B25</code>), and <code>nosniff</code>/whitespace/surrogate checks (<code>L2/L6</code>).
+    </p>
+
+    <h3>Playwright Browser E2E &amp; Responsive Checks (11 / 11)</h3>
+    <p>
+      Covers live Vite <code>@fs</code> sentinel denial (<code>B25</code>), create → detail (<code>E1</code>), combined search + 3 filters + paging + clear (<code>E2</code>), assign → In Progress → Resolve → Reopen timeline (<code>E3</code>), hard refresh persistence (<code>E4</code>), delete cancel/Escape/confirm &amp; dashboard recalculation (<code>E5</code>), loading &amp; network retry (<code>E6</code>), validation focus &amp; draft preservation (<code>E7</code>), and full lifecycle with zero horizontal overflow at <code>375px</code>, <code>768px</code>, and <code>1440px</code> (<code>V1–V3</code>).
+    </p>
+
+    <div class="two-col" style="margin-top: 8px">
+      <div class="figure">
+        <img src="../../evidence/e3-resolved-history.png" alt="Resolved incident history" />
+        <div class="figure-caption">E3: Resolved incident with newest-first activity history</div>
+      </div>
+      <div class="figure">
+        <img src="../../evidence/v1-375-dashboard.png" alt="Mobile 375px dashboard" style="max-height: 230px; width: auto" />
+        <div class="figure-caption">V1: 375px mobile dashboard with zero horizontal overflow</div>
+      </div>
+    </div>
+
+    <h2>5. Defects Found &amp; Resolved (5 / 5 Fixed)</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Finding</th>
+          <th>Fix &amp; Regression Verification</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>D01</strong></td>
+          <td>61-emoji title bypassed nominal 120-unit bound in validation</td>
+          <td>Explicit trimmed UTF-16 <code>string.length</code> check in <code>validation.ts</code> (26/26 unit pass).</td>
+        </tr>
+        <tr>
+          <td><strong>D02</strong></td>
+          <td>Submit-time <code>404</code> on edit form offered "Review current detail"</td>
+          <td>Dedicated <code>missingRecord</code> recovery linking to queue in <code>IncidentForm.tsx</code> (unit test added).</td>
+        </tr>
+        <tr>
+          <td><strong>D03</strong></td>
+          <td><code>location.state.notice</code> replayed on browser refresh/Back</td>
+          <td>Consumed once per <code>location.key</code>, stripped via <code>replace: true</code> in <code>App.tsx</code>.</td>
+        </tr>
+        <tr>
+          <td><strong>D04</strong></td>
+          <td><code>VITE_API_TARGET</code> regex allowed ports <code>65536–99999</code></td>
+          <td>Enforced <code>1 &lt;= port &lt;= 65535</code> in <code>vite.config.ts</code> (verified throwing on <code>99999</code>).</td>
+        </tr>
+        <tr>
+          <td><strong>D05</strong></td>
+          <td>Initial D03 <code>useEffect</code> deps caused state-replacement loop</td>
+          <td>Ref keyed on <code>location.key</code> + functional <code>setNotice</code> updater (13/13 client pass).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>6. Independent Review, CI Verification &amp; Limitations</h2>
+    <ul>
+      <li><strong>Stage 6 Independent Review:</strong> Read-only <code>research</code> subagent audit returned <strong>PASS WITH MINOR NOTES</strong> (0 Critical, 0 High; 3 Medium and key Low items fixed and re-verified).</li>
+      <li><strong>GitHub Actions CI:</strong> Workflow <code>Quality</code> run <a href="https://github.com/JayaBalajiBitra/Eventops/actions/runs/50822787794">#50822787794</a> on <code>37a9cfb</code> passed all 14 steps in 1m 56s against Ubuntu + MongoDB 8.0.40 + Chromium.</li>
+      <li><strong>Testing Limitations:</strong> No load, stress, or percentage code-coverage instrumentation was executed. Two minor HTTP integration scenarios noted in <code>docs/release-review.md</code> (L6 partial: orphaned department edit over HTTP and <code>MongooseServerSelectionError</code> under <code>readyState === 1</code>) remain deferred.</li>
+    </ul>
+
+    <div class="callout">
+      <strong>Technical Testing Verdict:</strong> <strong>PASS</strong> for EventOps <code>v0.9.0</code> release candidate. Final assessment compliance remains pending genuine Code0 usage.
+    </div>
+  </body>
+</html>

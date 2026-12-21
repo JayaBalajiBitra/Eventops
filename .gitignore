@@ -12,3 +12,6 @@ test-results/
 *.log
 *.dump
 *.tgz
+deliverables/video/*.mp4
+deliverables/video/*.webm
+deliverables/reports/_tmp/

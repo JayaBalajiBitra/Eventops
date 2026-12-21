@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>EventOps — Technical Assessment Report</title>
+    <link rel="stylesheet" href="report-styles.css" />
+    <style>
+      .cover {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 250mm;
+      }
+      .cover-top {
+        border-top: 6px solid #f97316;
+        padding-top: 18px;
+      }
+      .cover-title {
+        font-size: 30pt;
+        font-weight: 800;
+        color: #10151e;
+        margin-bottom: 6px;
+      }
+      .cover-sub {
+        font-size: 13pt;
+        color: #475569;
+        margin-bottom: 18px;
+      }
+      .cover-meta {
+        border-top: 1px solid #cbd5e1;
+        border-bottom: 1px solid #cbd5e1;
+        padding: 12px 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        font-size: 9.5pt;
+      }
+      .svg-box {
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        padding: 6px;
+        background: #ffffff;
+        margin: 8px 0;
+        break-inside: avoid;
+      }
+      .svg-box img {
+        width: 100%;
+        height: auto;
+        display: block;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- PAGE 1: COVER -->
+    <div class="cover">
+      <div class="cover-top">
+        <p class="badge">Software Developer Internship Assessment</p>
+        <div class="cover-title">Event<span class="accent">Ops</span></div>
+        <div class="cover-sub">
+          Event Operations and Incident Management Platform — Technical Report
+        </div>
+        <div class="cover-meta">
+          <div><strong>Submitted to:</strong> Frigga Cloud</div>
+          <div><strong>Submitted by:</strong> Jaya Balaji Bitra</div>
+          <div><strong>Date:</strong> December 21, 2026</div>
+          <div><strong>Release Candidate:</strong> <code>v0.9.0</code> (Feature Freeze)</div>
+          <div>
+            <strong>Repository:</strong>
+            <a href="https://github.com/JayaBalajiBitra/Eventops">github.com/JayaBalajiBitra/Eventops</a>
+          </div>
+          <div>
+            <strong>Verified CI:</strong>
+            <a href="https://github.com/JayaBalajiBitra/Eventops/actions/runs/50822787794">Quality Run #50822787794 (Pass)</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure">
+        <img src="../../evidence/v3-1440-dashboard.png" alt="EventOps Operations Dashboard" />
+        <div class="figure-caption">
+          Live EventOps Operations Dashboard (1440×900) backed by Express, Mongoose, and MongoDB 8.0.
+        </div>
+      </div>
+
+      <div class="callout-warn">
+        <strong>Assessment Compliance Disclosure:</strong> All 20 P0 technical requirements and 82 automated tests pass. Mandatory <strong>Code0</strong> usage (<code>frigga.code0</code> <code>2.3.6+54</code>) remains <strong>BLOCKED</strong> due to unresolved authentication (<code>auth: signedOut</code>); <code>v1.0.0</code> is intentionally withheld.
+      </div>
+    </div>
+
+    <!-- PAGE 2: EXECUTIVE SUMMARY -->
+    <div class="page-break"></div>
+    <h2>1. Executive Summary</h2>
+    <p>
+      <strong>Problem:</strong> Large college festivals and campus events rely on fragmented phone calls, chat groups, and verbal handoffs for incident reporting. This fragmentation causes lost ownership, duplicate reports, inconsistent prioritisation, and delayed resolution.
+    </p>
+    <p>
+      <strong>Proposed Solution:</strong> EventOps is a local-first MERN (MongoDB, Express, React, Node.js) operations console designed for event organisers, department coordinators, volunteer leads, and operations leads. It provides a single source of truth for incident intake, department routing, priority/status lifecycle tracking, bounded activity history, and live database-backed metrics.
+    </p>
+    <div class="kpi-grid">
+      <div class="kpi">
+        <div class="kpi-val">20 / 20</div>
+        <div class="kpi-lbl">P0 Requirements Complete</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">82 / 82</div>
+        <div class="kpi-lbl">Automated Tests Passing</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">0 / 0</div>
+        <div class="kpi-lbl">Critical / High Defects</div>
+      </div>
+      <div class="kpi">
+        <div class="kpi-val">0</div>
+        <div class="kpi-lbl">Audit Vulnerabilities</div>
+      </div>
+    </div>
+    <p>
+      <strong>Verified Engineering Results:</strong> Every P0 workflow is verified against real MongoDB 8.0.40 and Google Chrome: 39 unit/component tests (26 backend, 13 frontend), 32 real-MongoDB integration tests, and 11 Playwright E2E browser tests across 375px, 768px, and 1440px viewports. Strict TypeScript, ESLint, Prettier, secret/path scans, and GitHub Actions CI all pass cleanly.
+    </p>
+
+    <!-- PAGE 3: PROBLEM STATEMENT AND REQUIREMENTS -->
+    <h2>2. Problem Statement &amp; Frozen P0 Requirements</h2>
+    <p>
+      Event operations require rapid triage and clear accountability. EventOps freezes 13 functional requirements (<code>FR-01–FR-13</code>), 7 non-functional requirements (<code>NFR-01–NFR-07</code>), and 20 business rules (<code>BR-01–BR-20</code>) in <code>docs/requirements.md</code>. P1 items (CSV export, extra analytics, theme switching, WebSockets, RBAC) were explicitly deferred to protect P0 quality.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>ID Group</th>
+          <th>Capabilities Delivered</th>
+          <th>Verification</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>FR-01–05</code></td>
+          <td>Create, list (20/page), inspect detail, versioned edit, confirmed modal delete</td>
+          <td><code>B03–19</code>, <code>E1–E5</code></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><code>FR-06–09</code></td>
+          <td>Combined literal search + 3 filters, 6 seeded departments, priority/status lifecycle, 100-entry history</td>
+          <td><code>B02–17</code>, <code>E1–E3</code></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><code>FR-10–13</code></td>
+          <td>5 live dashboard metrics, loading/empty/error/retry states, client+server validation, refresh persistence</td>
+          <td><code>B20–24</code>, <code>F01–09</code>, <code>E4</code></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><code>NFR-01–07</code></td>
+          <td>Responsive 375/768/1440 layouts, strict TS/lint/build, safe errors, scalar queries, a11y, loopback security</td>
+          <td><code>V1–V3</code>, <code>B22–25</code>, <code>Q1–Q2</code></td>
+          <td><span class="badge badge-pass">PASS</span></td>
+        </tr>
+        <tr>
+          <td><code>AR-04</code></td>
+          <td>Genuine user-run Code0 development checkpoints (3–5 required)</td>
+          <td><code>C01–C05</code></td>
+          <td><span class="badge badge-blocked">BLOCKED</span></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- PAGE 4: SYSTEM ARCHITECTURE -->
+    <div class="page-break"></div>
+    <h2>3. System Architecture</h2>
+    <p>
+      EventOps is structured as a <strong>modular monolith</strong> in an npm workspace (<code>client/</code> and <code>server/</code>) sharing one pinned lockfile. A modular monolith was chosen over microservices to eliminate distributed deployment overhead, share exact wire contracts, and enable deterministic single-process Supertest integration testing against the real Express app factory (<code>createApp</code> separated from <code>main.ts</code> listener startup).
+    </p>
+    <div class="svg-box">
+      <img src="../../diagrams/system-architecture.svg" alt="EventOps System Architecture" />
+    </div>
+    <ul>
+      <li><strong>Frontend (<code>client/src/</code>):</strong> React 19, strict TypeScript, Vite 8.4 (with <code>fs.strict</code> and loopback host guard), Tailwind CSS, React Router 8.5, and a lightweight native Fetch wrapper (<code>api.ts</code>) with <code>AbortController</code> race protection (<code>use-read.ts</code>).</li>
+      <li><strong>HTTP Policy &amp; Validation (<code>app.ts</code>, <code>validation.ts</code>):</strong> Enforces loopback <code>Host</code>, exact <code>CLIENT_ORIGIN</code>, <code>Sec-Fetch-Site</code>, <code>Cache-Control: no-store</code>, <code>X-Content-Type-Options: nosniff</code>, 32 KiB body cap, and Zod <code>strictObject</code> schemas.</li>
+      <li><strong>Domain &amp; Error Handling (<code>incidents.ts</code>, <code>lifecycle.ts</code>, <code>errors.ts</code>):</strong> Centralises normalisation, single-clock timestamps, conditional atomic MongoDB updates, and safe error responses (400/403/404/409/413/415/500/503) without leaking internals.</li>
+    </ul>
+
+    <!-- PAGE 5: DATABASE AND API DESIGN -->
+    <h2>4. Database &amp; API Design</h2>
+    <p>
+      MongoDB 8.0.40 stores two collections: <code>departments</code> (6 canonical records seeded additively via <code>npm run seed</code> with <code>$setOnInsert</code>) and <code>incidents</code> (with embedded <code>activityHistory</code> capped at the latest 100 entries). Mongoose runs with <code>strict: 'throw'</code>, <code>bufferCommands: false</code>, and explicit index creation before readiness.
+    </p>
+    <div class="svg-box">
+      <img src="../../diagrams/database-architecture.svg" alt="EventOps Database Architecture" />
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Endpoint</th>
+          <th>Responsibility &amp; Integrity Guarantees</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><code>GET /api/health</code></td>
+          <td>Bounded 2-second live MongoDB ping; returns <code>200</code> when ready or <code>503</code> without diagnostics.</td>
+        </tr>
+        <tr>
+          <td><code>GET /api/departments</code></td>
+          <td>Read-only directory sorted ascending by name; never seeds implicitly.</td>
+        </tr>
+        <tr>
+          <td><code>GET /api/dashboard</code></td>
+          <td>Single MongoDB <code>$facet</code> aggregation returning 5 global counts and 5 newest incidents.</td>
+        </tr>
+        <tr>
+          <td><code>GET /api/incidents</code></td>
+          <td>Literal escaped <code>q</code> search + exact filters (<code>departmentId</code>, <code>priority</code>, <code>status</code>), sorted <code>(createdAt:-1, _id:-1)</code>, <code>limit &lt;= 50</code>.</td>
+        </tr>
+        <tr>
+          <td><code>POST /api/incidents</code></td>
+          <td>Validates 7 editable fields + department reference; sets <code>version: 0</code>, <code>Created</code> event, <code>201 + Location</code>.</td>
+        </tr>
+        <tr>
+          <td><code>GET /api/incidents/:id</code></td>
+          <td>Validates 24-hex ObjectId; returns full detail projection or <code>400</code>/<code>404</code>.</td>
+        </tr>
+        <tr>
+          <td><code>PATCH /api/incidents/:id</code></td>
+          <td>Requires <code>X-Incident-Version</code>; atomic <code>findOneAndUpdate({ _id, __v })</code>; no-op returns <code>200</code> unchanged; stale returns <code>409</code>.</td>
+        </tr>
+        <tr>
+          <td><code>DELETE /api/incidents/:id</code></td>
+          <td>Requires <code>X-Incident-Version</code>; atomic <code>findOneAndDelete({ _id, __v })</code> returns <code>204 No Content</code>.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <!-- PAGE 6: APPLICATION WORKFLOWS -->
+    <div class="page-break"></div>
+    <h2>5. Application Workflows &amp; Lifecycle</h2>
+    <p>
+      Coordinators move seamlessly from Dashboard → Incident Creation → Queue Search/Filter → Detail &amp; Edit → Resolution → Deletion. Every write operation enforces optimistic concurrency (<code>X-Incident-Version</code>) so concurrent tabs cannot silently overwrite edits.
+    </p>
+    <div class="svg-box">
+      <img src="../../diagrams/application-workflow.svg" alt="EventOps Application Workflow" />
+    </div>
+    <div class="svg-box">
+      <img src="../../diagrams/incident-lifecycle.svg" alt="EventOps Incident Lifecycle" />
+    </div>
+
+    <!-- PAGE 7: USER INTERFACE AND EXPERIENCE -->
+    <div class="page-break"></div>
+    <h2>6. User Interface, Accessibility &amp; Responsive Design</h2>
+    <p>
+      The UI uses a restrained dark operations palette (<code>#10151E</code> canvas, <code>#1C2532</code> surface, <code>#F97316</code> orange action accent, <code>#F1F5F9</code> text) with tabular figures, visible <code>#7DD3FC</code> keyboard focus rings, <code>aria-invalid</code>/<code>aria-describedby</code> field errors, native modal <code>&lt;dialog&gt;</code> delete confirmation (focusing Cancel first and trapping Tab), and zero horizontal overflow across <code>1440px</code>, <code>768px</code>, and <code>375px</code>.
+    </p>
+    <div class="two-col">
+      <div class="figure">
+        <img src="../../evidence/v3-1440-queue.png" alt="1440px Incident Queue" />
+        <div class="figure-caption">Desktop (1440px): Combined search &amp; 3 filters</div>
+      </div>
+      <div class="figure">
+        <img src="../../evidence/e3-resolved-history.png" alt="Resolved Detail and History" />
+        <div class="figure-caption">Incident Detail: Metadata &amp; newest-first history</div>
+      </div>
+      <div class="figure">
+        <img src="../../evidence/e7-validation.png" alt="Accessible Form Validation" />
+        <div class="figure-caption">Accessible Form: Error summary &amp; first-field focus</div>
+      </div>
+      <div class="figure">
+        <img src="../../evidence/v1-375-dashboard.png" alt="375px Mobile Dashboard" style="max-height: 220px; width: auto" />
+        <div class="figure-caption">Mobile (375px): Stacked metrics &amp; card rows</div>
+      </div>
+    </div>
+
+    <!-- PAGE 8: TESTING AND QUALITY ASSURANCE -->
+    <div class="page-break"></div>
+    <h2>7. Testing &amp; Quality Assurance</h2>
+    <p>
+      All tests run against isolated databases (<code>127.0.0.1:27018/eventops_test</code>) and dedicated test servers, leaving <code>eventops_dev</code> untouched. Full details are in <code>EventOps_Testing_Report.pdf</code>.
+    </p>
+    <table>
+      <thead>
+        <tr>
+          <th>Layer / Tool</th>
+          <th>Count</th>
+          <th>Key Verified Scenarios</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Server Unit (Vitest)</td>
+          <td>26 / 26</td>
+          <td>Config URI guards, no-op normalisation, <code>resolvedAt</code> transitions, UTF-16 &amp; version bounds</td>
+        </tr>
+        <tr>
+          <td>Client Unit (RTL)</td>
+          <td>13 / 13</td>
+          <td>Loading/empty/retry, keyboard validation, stale abort, 409 reconcile, 404 queue recovery, notice clearing, delete modal</td>
+        </tr>
+        <tr>
+          <td>API Integration (Supertest + MongoDB)</td>
+          <td>32 / 32</td>
+          <td><code>B01–B25</code> + <code>L2/L6</code>: seeding, CRUD, literal search, 100-entry history cap, concurrent 409 races, 503 outage/recovery, origin/host guards</td>
+        </tr>
+        <tr>
+          <td>Browser E2E (Playwright + Chrome)</td>
+          <td>11 / 11</td>
+          <td><code>B25</code> Vite <code>@fs</code> sentinel denial, <code>E1–E7</code> workflows, <code>V1–V3</code> responsive overflow &amp; focus checks</td>
+        </tr>
+        <tr>
+          <td>GitHub Actions CI</td>
+          <td>14 steps</td>
+          <td>Run <a href="https://github.com/JayaBalajiBitra/Eventops/actions/runs/50822787794">#50822787794</a> passed on Ubuntu + MongoDB 8.0.40 + Chromium</td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      All 5 reproduced defects (<code>D01–D05</code>) were resolved with regression tests. Stage 6 independent review completed with <strong>0 Critical, 0 High</strong> findings.
+    </p>
+
+    <!-- PAGE 9: ENGINEERING DECISIONS AND SECURITY -->
+    <h2>8. Engineering Decisions &amp; Local Security Boundaries</h2>
+    <ul>
+      <li><strong>Strict TypeScript &amp; Runtime Zod Validation:</strong> Static types are paired with <code>z.strictObject</code> schemas at every API boundary to reject unknown keys, MongoDB operator objects (<code>$gt</code>, <code>$regex</code>), duplicate query keys, and unpaired UTF-16 surrogates.</li>
+      <li><strong>Database Consistency &amp; Concurrency:</strong> Atomic <code>findOneAndUpdate({ _id, __v })</code> prevents lost updates across tabs; <code>resolvedAt</code> uses a single server clock reading per write.</li>
+      <li><strong>Loopback &amp; Filesystem Hardening:</strong> Express binds only to <code>127.0.0.1</code> and rejects non-loopback <code>Host</code>, foreign/null <code>Origin</code>, and cross-site <code>Sec-Fetch-Site</code> requests. Vite enforces <code>fs.strict</code> denying <code>.env</code>, <code>.git</code>, <code>.tools</code>, <code>.local</code>, and <code>server/</code> (verified live by <code>B25</code>).</li>
+      <li><strong>MVP Security Boundary:</strong> As a local demonstration MVP, EventOps has no user authentication or RBAC; any trusted local process can access the loopback API, and only synthetic data is permitted.</li>
+    </ul>
+
+    <!-- PAGE 10: AI-ASSISTED DEVELOPMENT -->
+    <h2>9. AI-Assisted Development &amp; Code0 Status</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Tool / Agent</th>
+          <th>Actual Role &amp; Contributions</th>
+          <th>Verification</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Codex</strong></td>
+          <td>Stages 0–2 planning/contracts, Stage 3 backend (<code>v0.3.0</code>), Stage 4/5 React frontend, Playwright E2E, and CI workflow authoring</td>
+          <td>Verified via unit/integration/E2E suites and independent review</td>
+        </tr>
+        <tr>
+          <td><strong>Antigravity</strong></td>
+          <td>Codex-to-Antigravity handover audit, post-handover verification, Stage 6 defect fixes (<code>D02–D05</code>), CI confirmation, and Stage 7 release deliverables (<code>v0.9.0</code>)</td>
+          <td>Verified via 82/82 tests, secret/audit scans, and GitHub Actions</td>
+        </tr>
+        <tr>
+          <td><strong>Independent Subagent</strong></td>
+          <td>Read-only Stage 6 engineering &amp; security audit (<code>docs/release-review.md</code>) and final deliverable review</td>
+          <td>0 Critical, 0 High; M1–M3 and key Low items resolved</td>
+        </tr>
+        <tr>
+          <td><strong>Code0 (<code>frigga.code0</code>)</strong></td>
+          <td><strong>BLOCKED</strong> (<code>2.3.6+54</code>, <code>auth: signedOut</code>; support email sent to <code>hello@frigga.cloud</code>). 0/5 checkpoints executed; <code>C01–C05</code> prompts prepared in <code>docs/code0-usage.md</code></td>
+          <td><span class="badge badge-blocked">PENDING GENUINE USAGE</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <p>
+      Human engineering oversight governed scope freezes, build approvals, security boundaries, and release tagging. Neither Codex nor Antigravity is presented as a substitute for mandatory Code0 evidence.
+    </p>
+
+    <!-- PAGE 11: LIMITATIONS AND FUTURE IMPROVEMENTS -->
+    <h2>10. Known Limitations &amp; Future Improvements</h2>
+    <div class="two-col">
+      <div>
+        <h3>Current MVP Limitations</h3>
+        <ul>
+          <li>No authentication, accounts, or RBAC (loopback-only local demo).</li>
+          <li>Embedded <code>activityHistory</code> retains the latest 100 entries; deletion removes history permanently.</li>
+          <li>Offset pagination capped at page 10,000; literal regex search without full-text index.</li>
+          <li>External edits to <code>departments</code> are unsupported.</li>
+          <li>Mandatory Code0 usage remains incomplete (0/5).</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Planned Future Improvements (Post-MVP)</h3>
+        <ul>
+          <li>Authentication, role-based access control (RBAC), and session management.</li>
+          <li>Production HTTPS deployment with managed MongoDB Atlas &amp; secret rotation.</li>
+          <li>Real-time WebSocket updates and Slack/email/SMS escalation alerts.</li>
+          <li>CSV/PDF incident exports and multi-event tenancy.</li>
+          <li>Immutable external audit log archive.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PAGE 12: CONCLUSION AND REFERENCES -->
+    <h2>11. Conclusion &amp; References</h2>
+    <p>
+      EventOps meets all 20 frozen P0 engineering and quality requirements in a clean, maintainable MERN architecture verified by 82 automated tests, zero dependency vulnerabilities, green GitHub Actions CI, and an independent engineering review. Final assessment tagging (<code>v1.0.0</code>) awaits genuine Code0 usage and user approval.
+    </p>
+    <ul>
+      <li><strong>GitHub Repository:</strong> <a href="https://github.com/JayaBalajiBitra/Eventops">https://github.com/JayaBalajiBitra/Eventops</a></li>
+      <li><strong>Release Candidate:</strong> <a href="https://github.com/JayaBalajiBitra/Eventops/releases/tag/v0.9.0">v0.9.0</a></li>
+      <li><strong>Verified CI Run:</strong> <a href="https://github.com/JayaBalajiBitra/Eventops/actions/runs/50822787794">https://github.com/JayaBalajiBitra/Eventops/actions/runs/50822787794</a></li>
+      <li><strong>Supporting Deliverables:</strong> <code>EventOps_Executive_Summary.pdf</code>, <code>EventOps_Testing_Report.pdf</code>, <code>deliverables/diagrams/*.svg</code>, <code>docs/demo-guide.md</code>, <code>deliverables/submission/submission-checklist.md</code>.</li>
+      <li><strong>Code0 Status:</strong> BLOCKED on extension authentication — <code>v1.0.0</code> withheld pending genuine Code0 activities.</li>
+    </ul>
+  </body>
+</html>

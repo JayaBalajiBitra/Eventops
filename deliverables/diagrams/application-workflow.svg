@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" width="960" height="320" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="960" height="320" fill="#FFFFFF"/>
+  <text x="24" y="34" font-size="18" font-weight="700" fill="#10151E">EventOps — End-to-End Application Workflow</text>
+  <text x="24" y="54" font-size="12" fill="#475569">Verified incident reporting, routing, filtering, versioned editing, resolution, and persistence flow</text>
+
+  <!-- Step 1 -->
+  <rect x="24" y="84" width="160" height="90" rx="8" fill="#1C2532"/>
+  <text x="36" y="108" font-size="12" font-weight="700" fill="#F97316">1. Intake (UI)</text>
+  <text x="36" y="128" font-size="10.5" fill="#F1F5F9">IncidentForm.tsx</text>
+  <text x="36" y="144" font-size="10" fill="#CBD5E1">Client validation +</text>
+  <text x="36" y="158" font-size="10" fill="#CBD5E1">POST /api/incidents</text>
+
+  <line x1="184" y1="129" x2="210" y2="129" stroke="#F97316" stroke-width="2"/>
+  <polygon points="210,124 220,129 210,134" fill="#F97316"/>
+
+  <!-- Step 2 -->
+  <rect x="220" y="84" width="165" height="90" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <text x="232" y="108" font-size="12" font-weight="700" fill="#10151E">2. Validate &amp; Route</text>
+  <text x="232" y="128" font-size="10.5" fill="#334155">validation.ts + incidents.ts</text>
+  <text x="232" y="144" font-size="10" fill="#475569">Zod strictObject + trim</text>
+  <text x="232" y="158" font-size="10" fill="#475569">Verify departmentId exists</text>
+
+  <line x1="385" y1="129" x2="411" y2="129" stroke="#F97316" stroke-width="2"/>
+  <polygon points="411,124 421,129 411,134" fill="#F97316"/>
+
+  <!-- Step 3 -->
+  <rect x="421" y="84" width="165" height="90" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <text x="433" y="108" font-size="12" font-weight="700" fill="#10151E">3. Persist (MongoDB)</text>
+  <text x="433" y="128" font-size="10.5" fill="#334155">models.ts (version: 0)</text>
+  <text x="433" y="144" font-size="10" fill="#475569">Single clock timestamps</text>
+  <text x="433" y="158" font-size="10" fill="#475569">Created history entry (201)</text>
+
+  <line x1="586" y1="129" x2="612" y2="129" stroke="#F97316" stroke-width="2"/>
+  <polygon points="612,124 622,129 612,134" fill="#F97316"/>
+
+  <!-- Step 4 -->
+  <rect x="622" y="84" width="150" height="90" rx="8" fill="#F8FAFC" stroke="#64748B" stroke-width="1.5"/>
+  <text x="634" y="108" font-size="12" font-weight="700" fill="#10151E">4. Search &amp; Filter</text>
+  <text x="634" y="128" font-size="10.5" fill="#334155">IncidentQueue.tsx</text>
+  <text x="634" y="144" font-size="10" fill="#475569">Literal q + Dept/Prio/Stat</text>
+  <text x="634" y="158" font-size="10" fill="#475569">20/page $facet pagination</text>
+
+  <line x1="772" y1="129" x2="798" y2="129" stroke="#F97316" stroke-width="2"/>
+  <polygon points="798,124 808,129 798,134" fill="#F97316"/>
+
+  <!-- Step 5 -->
+  <rect x="808" y="84" width="128" height="90" rx="8" fill="#1C2532"/>
+  <text x="820" y="108" font-size="12" font-weight="700" fill="#F97316">5. Dashboard</text>
+  <text x="820" y="128" font-size="10.5" fill="#F1F5F9">Overview.tsx</text>
+  <text x="820" y="144" font-size="10" fill="#CBD5E1">5 live aggregate</text>
+  <text x="820" y="158" font-size="10" fill="#CBD5E1">counts + 5 recent</text>
+
+  <!-- Lower row: Edit, Conflict, History, Delete -->
+  <rect x="24" y="206" width="290" height="82" rx="8" fill="#FFF7ED" stroke="#F97316" stroke-width="1.5"/>
+  <text x="38" y="228" font-size="12" font-weight="700" fill="#9A3412">6. Versioned Edit &amp; Assignment</text>
+  <text x="38" y="246" font-size="10.5" fill="#7C2D12">PATCH /api/incidents/:id + X-Incident-Version</text>
+  <text x="38" y="262" font-size="10" fill="#7C2D12">Changed fields only | 409 conflict -&gt; Draft kept &amp; reconciled</text>
+  <text x="38" y="276" font-size="10" fill="#7C2D12">No-op edit returns 200 without version bump or history noise</text>
+
+  <rect x="334" y="206" width="300" height="82" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+  <text x="348" y="228" font-size="12" font-weight="700" fill="#166534">7. Resolution &amp; Bounded Activity History</text>
+  <text x="348" y="246" font-size="10.5" fill="#14532D">Atomic findOneAndUpdate({ _id, __v })</text>
+  <text x="348" y="262" font-size="10" fill="#14532D">Sets/clears resolvedAt per transition rules | $inc __v: 1</text>
+  <text x="348" y="276" font-size="10" fill="#14532D">Pushes per-field Updated entries ($slice: -100) — newest first in UI</text>
+
+  <rect x="654" y="206" width="282" height="82" rx="8" fill="#FEF2F2" stroke="#DC2626" stroke-width="1.5"/>
+  <text x="668" y="228" font-size="12" font-weight="700" fill="#991B1B">8. Confirmed Versioned Delete</text>
+  <text x="668" y="246" font-size="10.5" fill="#7F1D1D">Native &lt;dialog&gt; confirmation (Cancel focused)</text>
+  <text x="668" y="262" font-size="10" fill="#7F1D1D">DELETE /api/incidents/:id + X-Incident-Version</text>
+  <text x="668" y="276" font-size="10" fill="#7F1D1D">204 No Content removes incident + embedded history</text>
+
+  <text x="24" y="308" font-size="10.5" fill="#64748B">Source verified: client/src/IncidentForm.tsx, IncidentQueue.tsx, IncidentDetail.tsx, Overview.tsx; server/src/incidents.ts, lifecycle.ts.</text>
+</svg>

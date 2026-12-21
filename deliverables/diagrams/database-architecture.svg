@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 390" width="960" height="390" font-family="system-ui, -apple-system, sans-serif">
+  <rect width="960" height="390" fill="#FFFFFF"/>
+  <text x="24" y="34" font-size="18" font-weight="700" fill="#10151E">EventOps — MongoDB Database Architecture (server/src/models.ts)</text>
+  <text x="24" y="54" font-size="12" fill="#475569">Two collections with strict Mongoose schemas (strict: 'throw', bufferCommands: false) and application-verified department foreign key</text>
+
+  <!-- Departments Collection -->
+  <rect x="24" y="80" width="260" height="230" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <rect x="24" y="80" width="260" height="34" rx="8" fill="#1C2532"/>
+  <text x="38" y="102" font-size="13" font-weight="700" fill="#F1F5F9">departments</text>
+  <text x="38" y="134" font-size="11.5" fill="#10151E"><tspan font-weight="700">_id</tspan> : ObjectId (PK)</text>
+  <text x="38" y="156" font-size="11.5" fill="#10151E"><tspan font-weight="700">name</tspan> : String (Unique, 1–60)</text>
+  <text x="38" y="178" font-size="11.5" fill="#10151E"><tspan font-weight="700">description</tspan> : String (1–300)</text>
+  <text x="38" y="200" font-size="11.5" fill="#10151E"><tspan font-weight="700">createdAt</tspan> : Date (immutable)</text>
+  <text x="38" y="222" font-size="11.5" fill="#10151E"><tspan font-weight="700">updatedAt</tspan> : Date</text>
+  <line x1="38" y1="238" x2="270" y2="238" stroke="#CBD5E1"/>
+  <text x="38" y="256" font-size="10.5" font-weight="600" fill="#9A3412">Seeded via npm run seed ($setOnInsert)</text>
+  <text x="38" y="274" font-size="10" fill="#475569">Operations, Technical, Security,</text>
+  <text x="38" y="288" font-size="10" fill="#475569">Hospitality, Logistics, Finance</text>
+
+  <!-- Relationship Line -->
+  <line x1="284" y1="148" x2="352" y2="148" stroke="#F97316" stroke-width="2.5"/>
+  <polygon points="352,142 364,148 352,154" fill="#F97316"/>
+  <text x="292" y="138" font-size="10.5" font-weight="600" fill="#9A3412">1 : N</text>
+
+  <!-- Incidents Collection -->
+  <rect x="364" y="80" width="310" height="270" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="1.5"/>
+  <rect x="364" y="80" width="310" height="34" rx="8" fill="#1C2532"/>
+  <text x="378" y="102" font-size="13" font-weight="700" fill="#F1F5F9">incidents</text>
+  <text x="378" y="132" font-size="11" fill="#10151E"><tspan font-weight="700">_id</tspan> : ObjectId (PK)</text>
+  <text x="378" y="150" font-size="11" fill="#1E40AF"><tspan font-weight="700">departmentId</tspan> : ObjectId (FK -&gt; departments._id)</text>
+  <text x="378" y="168" font-size="11" fill="#10151E"><tspan font-weight="700">title</tspan> : String (1–120 UTF-16 units)</text>
+  <text x="378" y="186" font-size="11" fill="#10151E"><tspan font-weight="700">description</tspan> : String (1–2000 UTF-16 units)</text>
+  <text x="378" y="204" font-size="11" fill="#10151E"><tspan font-weight="700">priority</tspan> : Low | Medium | High | Critical</text>
+  <text x="378" y="222" font-size="11" fill="#10151E"><tspan font-weight="700">status</tspan> : Open | In Progress | Resolved</text>
+  <text x="378" y="240" font-size="11" fill="#10151E"><tspan font-weight="700">assignedTo</tspan> : String (1–80) | null</text>
+  <text x="378" y="258" font-size="11" fill="#10151E"><tspan font-weight="700">location</tspan> : String (1–120) | null</text>
+  <text x="378" y="276" font-size="11" fill="#10151E"><tspan font-weight="700">createdAt, updatedAt</tspan> : Date | <tspan font-weight="700">resolvedAt</tspan> : Date | null</text>
+  <text x="378" y="294" font-size="11" fill="#9A3412"><tspan font-weight="700">__v</tspan> : Integer (Optimistic concurrency version)</text>
+  <text x="378" y="312" font-size="11" fill="#166534"><tspan font-weight="700">activityHistory</tspan> : Embedded Array (max 100)</text>
+  <text x="378" y="334" font-size="10" fill="#475569">Index: { createdAt: -1, _id: -1 } (stable newest-first)</text>
+
+  <!-- Embedded Activity History -->
+  <line x1="674" y1="308" x2="714" y2="230" stroke="#16A34A" stroke-width="2" stroke-dasharray="4,3"/>
+  <rect x="714" y="80" width="222" height="225" rx="8" fill="#F0FDF4" stroke="#16A34A" stroke-width="1.5"/>
+  <rect x="714" y="80" width="222" height="34" rx="8" fill="#166534"/>
+  <text x="728" y="102" font-size="12.5" font-weight="700" fill="#FFFFFF">activityHistory[] (embedded)</text>
+  <text x="728" y="132" font-size="11" fill="#14532D"><tspan font-weight="700">action</tspan> : 'Created' | 'Updated'</text>
+  <text x="728" y="152" font-size="11" fill="#14532D"><tspan font-weight="700">timestamp</tspan> : Date (write clock)</text>
+  <text x="728" y="172" font-size="11" fill="#14532D"><tspan font-weight="700">field</tspan> : EditableField (on Updated)</text>
+  <text x="728" y="192" font-size="11" fill="#14532D"><tspan font-weight="700">previousValue</tspan> : String | null</text>
+  <text x="728" y="212" font-size="11" fill="#14532D"><tspan font-weight="700">newValue</tspan> : String | null</text>
+  <line x1="728" y1="228" x2="922" y2="228" stroke="#BBF7D0"/>
+  <text x="728" y="248" font-size="10" fill="#166534">• No separate _id per entry</text>
+  <text x="728" y="264" font-size="10" fill="#166534">• Atomic $push + $slice: -100</text>
+  <text x="728" y="280" font-size="10" fill="#166534">• Removed on incident delete</text>
+
+  <text x="24" y="376" font-size="10.5" fill="#64748B">Source verified: server/src/models.ts, server/src/seed.ts, server/src/incidents.ts, server/src/database.ts.</text>
+</svg>
