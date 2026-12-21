@@ -14,8 +14,8 @@ Status date: 2026-12-21 · Release candidate: `v0.9.0` (technical freeze).
 | Architecture documentation | [docs/architecture.md](architecture.md) | Verified against implementation |
 | Testing & review documentation | [docs/testing-strategy.md](testing-strategy.md) · [docs/release-review.md](release-review.md) | 82/82 automated tests + Stage 6 independent review passed |
 | Screenshot evidence | [docs/evidence/testing/](evidence/testing/) | 12 genuine synthetic Playwright screenshots (`375/768/1440` + `E1/E3/E7`) |
-| Demonstration guide | [docs/demo-guide.md](demo-guide.md) | 3-minute 7-scene live walkthrough ready (no fabricated recording) |
-| Code0 compliance (`AR-04`) | [docs/code0-usage.md](code0-usage.md) · [docs/code0-auth-recovery.md](code0-auth-recovery.md) | **BLOCKED** — 0/5 genuine Code0 activities (`frigga.code0` `2.3.6+54` auth unresolved) |
+| Demonstration video (`EventOps_Demo.mp4`) | https://drive.google.com/drive/folders/1TeOolfx-FYnpP2u0w-HBT7rtSVNC74Bk?usp=sharing | **VERIFIED & UPLOADED** (Application demo; `202.5s`, 1080p) |
+| Code0 compliance (`AR-04`) | [deliverables/code0/Code0_Authentication_Report.pdf](../deliverables/code0/Code0_Authentication_Report.pdf) · [docs/code0-usage.md](code0-usage.md) · [docs/code0-auth-recovery.md](code0-auth-recovery.md) | **BLOCKED** — 0/5 genuine Code0 activities (`frigga.code0` `2.3.6+54` auth unresolved) |
 
 ## Remaining submission blockers
 

@@ -13,11 +13,12 @@ Please find my submission package for the **Software Developer Internship** asse
 - **GitHub Repository:** https://github.com/JayaBalajiBitra/Eventops
 - **Release Candidate Tag:** `v0.9.0` (https://github.com/JayaBalajiBitra/Eventops/releases/tag/v0.9.0)
 - **Verified CI Run:** https://github.com/JayaBalajiBitra/Eventops/actions/runs/50822787794
-- **Demo Video (Google Drive):** `<PASTE_GOOGLE_DRIVE_LINK_HERE>` *(set sharing to "Anyone with the link can view")*
+- **Application Demo Video (Google Drive):** https://drive.google.com/drive/folders/1TeOolfx-FYnpP2u0w-HBT7rtSVNC74Bk?usp=sharing *(3m 22s, 1920×1080 H.264 — demonstrates live MERN application workflows)*
 - **Attached Reports:**
   - `EventOps_Executive_Summary.pdf` (1-page overview)
   - `EventOps_Technical_Report.pdf` (8-page architecture, design, security & AI-assisted engineering report)
   - `EventOps_Testing_Report.pdf` (3-page verification & defect report)
+  - `Code0_Authentication_Report.pdf` (1-page Code0 authentication diagnostic report — kept distinct from application demo)
 
 ### Key Highlights
 - **MERN Stack:** React 19, strict TypeScript, Vite, Tailwind CSS, Express 5, Zod, Mongoose 9, and MongoDB 8.0.

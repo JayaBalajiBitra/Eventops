@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Code0 Authentication Diagnostic Report</title>
+    <link rel="stylesheet" href="../../reports/src/report-styles.css" />
+    <style>
+      @page {
+        margin: 10mm 14mm 10mm 14mm;
+      }
+      body {
+        font-size: 9pt;
+        line-height: 1.38;
+      }
+      h2 {
+        margin-top: 11px;
+        margin-bottom: 6px;
+        font-size: 11.8pt;
+      }
+      .hdr {
+        border-bottom: 2.5px solid #10151e;
+        padding-bottom: 7px;
+        margin-bottom: 10px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="hdr">
+      <h1>Code0 Authentication Diagnostic Report</h1>
+      <p class="muted">
+        EventOps — Software Developer Internship Assessment · Candidate: Jaya Balaji Bitra · December 21, 2026
+      </p>
+    </div>
+
+    <div class="callout-warn">
+      <strong>Verdict: BLOCKED — ROOT CAUSE UNCONFIRMED.</strong> Mandatory Code0 usage (<code>AR-04</code>, 0/5 checkpoints) remains incomplete. Final assessment release tag (<code>v1.0.0</code>) is intentionally withheld.
+    </div>
+
+    <h2>1. Environment &amp; Extension Version</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Component</th>
+          <th>Verified Value</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>Operating System</td>
+          <td>macOS <code>27.2.1</code> ARM64 (Apple Silicon)</td>
+        </tr>
+        <tr>
+          <td>VS Code</td>
+          <td><code>1.151.1</code> (satisfies manifest requirement <code>^1.90.0</code>)</td>
+        </tr>
+        <tr>
+          <td>Extension</td>
+          <td><code>frigga.code0</code> (CodeZero AI IDE) <code>2.3.6</code>, build <code>2.3.6+54</code> (latest Marketplace version)</td>
+        </tr>
+        <tr>
+          <td>Repository</td>
+          <td><code>https://github.com/JayaBalajiBitra/Eventops</code> (<code>v0.9.0</code> Release Candidate)</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>2. Expected vs. Actual Behaviour</h2>
+    <ul>
+      <li><strong>Expected:</strong> Invoking <code>CodeZero: Sign In</code> opens Frigga authentication in the browser, verifies account &amp; organisation entitlement, returns via the local loopback callback, and enables repository indexing and Code Graph queries.</li>
+      <li><strong>Actual Observed:</strong> The CodeZero panel enters <em>"Waiting for you to finish signing in in your browser..."</em> while VS Code Output channel logs (<code>2-CodeZero.log</code>, <code>5-CodeZero.log</code>) repeatedly record <code>auth: checking ...</code> followed by <code>auth: signedOut</code> and <code>Not signed in to CodeZero.</code></li>
+    </ul>
+
+    <h2>3. Reproduction Steps &amp; Troubleshooting Performed</h2>
+    <ol>
+      <li>Opened <code>Eventops</code> in VS Code <code>1.151.1</code>; verified extension activation and webview rendering.</li>
+      <li>Triggered official <code>CodeZero: Sign In</code> command; confirmed temporary loopback callback listener is active.</li>
+      <li>Reviewed official Frigga docs (<code>install-and-connect</code>, <code>troubleshooting</code>): requires active Frigga account, email verification, organisation membership with CodeZero entitlement, and VS Code restart.</li>
+      <li>Verified system DNS/HTTPS reachability, absence of HTTP proxy/TLS overrides, and absence of conflicting editor URL overrides. Diagnostic unauthenticated GET to accounts root returned HTTP <code>403</code> (Cloudflare); identity/API roots returned <code>404</code>.</li>
+      <li><strong>Strict Boundaries Observed:</strong> No auth storage accessed, no callbacks replayed/spoofed, no entitlement checks bypassed, and no fabricated Code0 output recorded.</li>
+    </ol>
+
+    <h2>4. Sanitised Log Evidence (13:32–15:42 UTC / 19:02–21:12 IST)</h2>
+    <pre style="background:#f8fafc;border:1px solid #cbd5e1;border-radius:5px;padding:8px;font-size:8pt;line-height:1.35;white-space:pre-wrap;">14:14:06.876  auth: checking (accounts=&lt;redacted&gt; identity=&lt;redacted&gt;)
+14:14:06.915  auth: signedOut
+14:14:06.915  allowance: could not be read (Not signed in to CodeZero.) — not blocking
+14:48:10.340  auth: checking (accounts=&lt;redacted&gt; identity=&lt;redacted&gt;)
+14:48:10.623  update: check failed — Not signed in to CodeZero.
+14:48:10.624  auth: signedOut
+15:42:03.879  code0 telemetry: send failed (Not signed in to CodeZero.); 0 turn(s) held, retrying in 300s</pre>
+
+    <h2>5. Support Status, Root Cause &amp; Assessment Impact</h2>
+    <ul>
+      <li><strong>Support Request:</strong> Diagnostic report already sent to <code>hello@frigga.cloud</code> (no duplicate sent).</li>
+      <li><strong>Root Cause:</strong> <strong>UNCONFIRMED.</strong> Unauthenticated HTTP 403 does not prove server-side failure; cause may involve browser session completion, organisation/seat entitlement, or upstream identity callback.</li>
+      <li><strong>Assessment Impact &amp; Outstanding Requirements:</strong> All EventOps P0 engineering deliverables (`v0.9.0`, 82/82 automated tests, CI green, 3 PDFs, 4 SVGs, demo video) are complete. Mandatory <code>AR-04</code> (3–5 genuine Code0 checkpoints, prepared in <code>docs/code0-usage.md</code> and <code>planned-usage-checkpoints.md</code>) remains pending genuine sign-in.</li>
+    </ul>
+  </body>
+</html>

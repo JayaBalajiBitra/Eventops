@@ -1,0 +1,23 @@
+# Sanitised CodeZero Output Channel Excerpt (2026-12-21)
+# Source: VS Code Extension Host logs (2-CodeZero.log, 5-CodeZero.log)
+# Workstation paths and service URLs redacted.
+
+13:32:41.377  update: check failed — Not signed in to CodeZero.
+13:32:41.407  startup: could not list the organisation's repositories — Not signed in to CodeZero.
+13:32:41.548  files: Sign in to CodeZero to see your organisation's repositories. (Not signed in to CodeZero.)
+13:32:41.749  agent: could not list repositories (Not signed in to CodeZero.)
+13:32:41.855  auth: signedOut
+13:33:41.954  allowance: could not be read (Not signed in to CodeZero.) — not blocking
+13:35:13.691  code0 telemetry: send failed (Not signed in to CodeZero.); 0 turn(s) held, retrying in 5s
+
+14:14:06.876  auth: checking (accounts=<redacted> identity=<redacted>)
+14:14:06.915  auth: signedOut
+14:16:49.503  auth: checking (accounts=<redacted> identity=<redacted>)
+14:16:49.529  update: check failed — Not signed in to CodeZero.
+14:16:49.530  auth: signedOut
+14:18:24.534  auth: checking (accounts=<redacted> identity=<redacted>)
+14:18:24.542  auth: signedOut
+14:48:10.340  auth: checking (accounts=<redacted> identity=<redacted>)
+14:48:10.623  update: check failed — Not signed in to CodeZero.
+14:48:10.624  auth: signedOut
+15:42:03.879  code0 telemetry: send failed (Not signed in to CodeZero.); 0 turn(s) held, retrying in 300s
