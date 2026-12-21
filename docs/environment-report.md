@@ -50,3 +50,7 @@ Security: no global editor or agent permission changes; no auth storage read; no
 Environment gate: BLOCKED until Code0 authentication/indexing is resolved. Local automated test and browser capabilities are now verified. Runtime outcomes must be read from tooling-results.md; optional integration gaps alone do not block development.
 
 Test listener on port 27018 is PLANNED and not started. Environment database ping against development listener is not a persisted EventOps workflow check. Application checks remain NOT EXECUTED.
+
+## Code0 authentication recovery — 21 December 2026
+
+Bounded diagnosis recorded in [code0-auth-recovery.md](code0-auth-recovery.md). Code0 2.3.6+54 activates on compatible VS Code 1.151.1. Official Sign In command now reaches browser-wait UI; a loopback listener is present. Earlier output repeatedly reports signedOut and unavailable repository list. Diagnostic HTTPS requests returned accounts HTTP 403 (Cloudflare) and identity/API root HTTP 404; DNS/TLS reachability alone does not establish auth health. No credential storage accessed, callbacks replayed, security settings changed or unrelated service restarted. No reinstall justified. User browser-stage report pending. Authentication, repository-grounded query and indexing remain UNVERIFIED. Verdict: BLOCKED — ROOT CAUSE UNCONFIRMED. See the recovery report for official support draft and next steps. Application implementation remains NOT STARTED.

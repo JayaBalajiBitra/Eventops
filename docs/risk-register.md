@@ -18,3 +18,7 @@ Probability and impact are qualitative planning judgments. User owns deadline/on
 | R12 | Public repository accessibility | Low | High | High | Verify public accessibility and remote refs | Resolve access before submission | OPEN |
 
 User supplied 11 p.m.; calendar date and timezone are not explicit. Provisional planning assumption: 21 December 2026 Asia/Kolkata.
+
+## Code0 authentication recovery — 21 December 2026
+
+Bounded diagnosis recorded in [code0-auth-recovery.md](code0-auth-recovery.md). Code0 2.3.6+54 activates on compatible VS Code 1.151.1. Official Sign In command now reaches browser-wait UI; a loopback listener is present. Earlier output repeatedly reports signedOut and unavailable repository list. Diagnostic HTTPS requests returned accounts HTTP 403 (Cloudflare) and identity/API root HTTP 404; DNS/TLS reachability alone does not establish auth health. No credential storage accessed, callbacks replayed, security settings changed or unrelated service restarted. No reinstall justified. User browser-stage report pending. Authentication, repository-grounded query and indexing remain UNVERIFIED. Verdict: BLOCKED — ROOT CAUSE UNCONFIRMED. See the recovery report for official support draft and next steps. Application implementation remains NOT STARTED.

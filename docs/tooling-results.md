@@ -204,3 +204,7 @@ Reference: [Playwright browser channels](https://playwright.dev/docs/browsers#go
 Project-local binaries, npm caches, reproducibility lockfiles, disposable smoke tests and MongoDB data live in `.tools/` and `.local/`, which are ignored. The six VS Code extensions were installed through the editor's existing CLI. No system package manager installation, global environment variable configuration, credential changes, application dependency manifest or feature code was needed for these checks.
 
 Authenticated CodeZero access and repository indexing still need verification in VS Code. Functional application tests can be added once implementation begins.
+
+## Code0 authentication recovery — 21 December 2026
+
+Bounded diagnosis recorded in [code0-auth-recovery.md](code0-auth-recovery.md). Code0 2.3.6+54 activates on compatible VS Code 1.151.1. Official Sign In command now reaches browser-wait UI; a loopback listener is present. Earlier output repeatedly reports signedOut and unavailable repository list. Diagnostic HTTPS requests returned accounts HTTP 403 (Cloudflare) and identity/API root HTTP 404; DNS/TLS reachability alone does not establish auth health. No credential storage accessed, callbacks replayed, security settings changed or unrelated service restarted. No reinstall justified. User browser-stage report pending. Authentication, repository-grounded query and indexing remain UNVERIFIED. Verdict: BLOCKED — ROOT CAUSE UNCONFIRMED. See the recovery report for official support draft and next steps. Application implementation remains NOT STARTED.
