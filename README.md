@@ -1,8 +1,10 @@
 # EventOps
 
-Event Operations and Incident Management Platform — a local MERN application for college-event organisers to report, route and resolve operational incidents in one place.
+**Event Operations and Incident Management Platform** — a local MERN application for college-event organisers to report, route, track, and resolve operational incidents in one place.
 
-**Release candidate `v0.9.0` — verified technical MVP.** All P0 features, automated checks (**82/82 tests passing**), and Stage 6 independent engineering/security review are complete. Application development was explicitly approved with a documented Code0 authentication limitation. **Final assessment compliance (`v1.0.0`) remains pending genuine Code0 usage.**
+**Problem:** During college festivals and large campus events, incident reporting split across phone calls, chat groups, and verbal handoffs causes lost ownership, duplicate reports, and delayed urgent fixes. EventOps centralises incident intake, department routing, priority/status lifecycle tracking, and live operational metrics.
+
+**Release candidate `v0.9.0` — verified technical MVP (feature freeze).** All P0 features, automated checks (**82/82 tests passing**), GitHub Actions CI, and Stage 6 independent engineering/security review are complete. Application development was explicitly approved with a documented Code0 authentication limitation. **Final assessment compliance (`v1.0.0`) remains pending genuine Code0 usage.**
 
 ## Functionality
 
@@ -15,16 +17,23 @@ Event Operations and Incident Management Platform — a local MERN application f
 
 Implementation and verification status: [process report](docs/process-report.md). Do not infer a passed check merely from a feature's presence in this list.
 
-## Stack and structure
+## Stack and architecture
 
-React, strict TypeScript, Vite, Tailwind, Lucide and React Router; native Fetch connects to Express, Zod, Mongoose and MongoDB. Vitest, Testing Library, Supertest and Playwright provide verification. npm workspaces share one lockfile.
+React 19, strict TypeScript, Vite, Tailwind CSS, Lucide React, and React Router; native Fetch connects through a loopback `/api` proxy to Express 5, Zod, Mongoose 9, and MongoDB 8.0. Vitest, React Testing Library, Supertest, and Playwright provide verification. npm workspaces share one lockfile.
+
+```mermaid
+flowchart LR
+  UI["React + TypeScript (127.0.0.1:5173)"] -->|"/api Fetch"| Proxy["Vite Loopback Proxy"]
+  Proxy -->|"REST + JSON"| API["Express + Zod (127.0.0.1:3000)"]
+  API -->|"Mongoose + Atomic Writes"| DB[("MongoDB 8.0 (127.0.0.1:27017)")]
+```
 
 - `client/src/`: screens, forms, controls and API client.
 - `server/src/`: app factory, listener, validation, lifecycle, models and persistence.
 - `e2e/`: real integrated browser workflows.
-- `docs/`: contracts, decisions, results and sanitized evidence.
+- `docs/`: contracts, decisions, demo guide, submission checklist and sanitized evidence.
 
-[Architecture](docs/architecture.md) · [API](docs/api.md) · [Database](docs/database-design.md) · [Requirements](docs/requirements.md) · [UI](docs/ui-design.md)
+[Architecture](docs/architecture.md) · [API](docs/api.md) · [Database](docs/database-design.md) · [Requirements](docs/requirements.md) · [UI](docs/ui-design.md) · [Demo guide](docs/demo-guide.md) · [Submission checklist](docs/submission-checklist.md)
 
 ## Local setup
 
@@ -91,19 +100,21 @@ See [testing strategy](docs/testing-strategy.md), [process report](docs/process-
 
 Build output is under `client/dist` and `server/dist`. To inspect the client build locally, use `npm run preview --workspace @eventops/client` with the configured local API running; verify its proxy/origin settings before relying on preview. Public deployment is outside this MVP.
 
-## Evidence and limitations
+## Evidence, AI tools and limitations
 
 Genuine Playwright screenshots captured from the live React + Express + MongoDB stack (synthetic `[E2E-*]` data only):
 
-| View | Desktop (`1440px`) | Tablet (`768px`) | Mobile (`375px`) |
-|---|---|---|---|
-| Dashboard | [v3-1440-dashboard.png](docs/evidence/testing/v3-1440-dashboard.png) | [v2-768-dashboard.png](docs/evidence/testing/v2-768-dashboard.png) | [v1-375-dashboard.png](docs/evidence/testing/v1-375-dashboard.png) |
-| Incident Queue | [v3-1440-queue.png](docs/evidence/testing/v3-1440-queue.png) | [v2-768-queue.png](docs/evidence/testing/v2-768-queue.png) | [v1-375-queue.png](docs/evidence/testing/v1-375-queue.png) |
-| Incident Detail | [v3-1440-detail.png](docs/evidence/testing/v3-1440-detail.png) | [v2-768-detail.png](docs/evidence/testing/v2-768-detail.png) | [v1-375-detail.png](docs/evidence/testing/v1-375-detail.png) |
+![EventOps 1440px Dashboard](docs/evidence/testing/v3-1440-dashboard.png)
 
-Workflow captures: [Created detail (E1)](docs/evidence/testing/e1-created-detail.png) · [Resolved history (E3)](docs/evidence/testing/e3-resolved-history.png) · [Form validation (E7)](docs/evidence/testing/e7-validation.png).
+![EventOps 1440px Incident Queue](docs/evidence/testing/v3-1440-queue.png)
 
-Code0 development experience: [five prepared source-mapped checkpoints](docs/code0-usage.md) (all actual fields **PENDING** — 0/5 completed). Authentication diagnosis: [recovery report](docs/code0-auth-recovery.md). Agent transition record: [handover report](docs/agent-handover.md).
+![EventOps Resolved Incident Detail and Activity History](docs/evidence/testing/e3-resolved-history.png)
+
+![EventOps 375px Mobile Dashboard](docs/evidence/testing/v1-375-dashboard.png)
+
+Additional verified captures: [E1 Created detail](docs/evidence/testing/e1-created-detail.png) · [E7 Form validation](docs/evidence/testing/e7-validation.png) · [768px Dashboard](docs/evidence/testing/v2-768-dashboard.png) · [768px Queue](docs/evidence/testing/v2-768-queue.png) · [768px Detail](docs/evidence/testing/v2-768-detail.png) · [375px Queue](docs/evidence/testing/v1-375-queue.png) · [375px Detail](docs/evidence/testing/v1-375-detail.png) · [1440px Detail](docs/evidence/testing/v3-1440-detail.png).
+
+**AI development tool disclosure:** Initial planning, Stage 3 backend, and Stage 4/5 frontend/E2E implementation were authored with Codex; after Codex usage credits were exhausted, Antigravity completed handover verification, Stage 6 independent review fixes, CI verification, and Stage 7 release preparation (see [handover report](docs/agent-handover.md)). **Code0 (`frigga.code0` `2.3.6+54`)** remains blocked on browser authentication (root cause unconfirmed; support email sent to `hello@frigga.cloud`), so 0/5 genuine Code0 checkpoints are complete ([prepared checkpoints](docs/code0-usage.md) · [recovery report](docs/code0-auth-recovery.md)). Neither Codex nor Antigravity substitutes for mandatory Code0 assessment evidence.
 
 No authentication or authorization, no public write API, no department administration and no durable audit archive. History retains the most recent 100 entries; deletion removes it. Other local processes are trusted. Search and offset pagination are bounded for a small demonstration; external department edits are unsupported. See [limitations](docs/limitations.md).
 
